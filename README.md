@@ -71,7 +71,11 @@ A few things I've been building:
 ### `contribution_graph`
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Fraxoor&theme=tokyo-night&hide_border=true&bg_color=0D1117" width="95%" />
+  <img
+    src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Fraxoor&theme=tokyo-night&hide_border=true&bg_color=0D1117"
+    width="95%"
+    alt="Fraxoor's GitHub Contribution Graph"
+  />
 </p>
 
 ---
