@@ -60,12 +60,19 @@ A few things I've been building:
 ### `github_activity`
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=Fraxoor&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&rank_icon=github" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Fraxoor&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117" />
+  <img
+    src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Fraxoor&theme=tokyonight"
+    width="95%"
+    alt="GitHub Profile Summary"
+  />
 </p>
 
 <p align="center">
-  <img width="95%" src="https://github-readme-streak-stats.herokuapp.com/?user=Fraxoor&theme=tokyonight&hide_border=true&background=0D1117" />
+  <img
+    src="https://streak-stats.demolab.com?user=Fraxoor&theme=tokyonight&hide_border=true"
+    width="95%"
+    alt="GitHub Streak"
+  />
 </p>
 
 ### `contribution_graph`
