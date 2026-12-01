@@ -1,23 +1,596 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Simple Web Page</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b12" />
+  <meta name="description" content="Fraxoor — Developer, builder, and systems enthusiast." />
+  <title>Fraxoor — Developer & Builder</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #080b12;
+      --surface: rgba(17, 23, 35, .72);
+      --surface-hover: rgba(25, 34, 49, .9);
+      --border: rgba(173, 196, 220, .12);
+      --text: #e8edf5;
+      --muted: #8995a8;
+      --accent: #58c4d0;
+      --accent-2: #a9bcd0;
+      --mono: 'DM Mono', monospace;
+      --sans: 'Space Grotesk', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(44, 133, 150, .16), transparent 40%),
+        radial-gradient(ellipse at 85% 50%, rgba(76, 91, 150, .12), transparent 42%),
+        radial-gradient(ellipse at 50% 100%, rgba(35, 111, 124, .09), transparent 40%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .13;
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1080px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font: 11px var(--mono);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #63d6a1;
+      box-shadow: 0 0 12px #63d6a1;
+    }
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font: 12px var(--mono);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(54px, 9vw, 104px);
+      letter-spacing: -7px;
+      line-height: .98;
+      font-weight: 700;
+      max-width: 850px;
+    }
+
+    h1 .gradient {
+      background: linear-gradient(100deg, #58c4d0, #a9bcd0 65%, #e8edf5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      max-width: 510px;
+      line-height: 1.8;
+      font-size: 15px;
+      margin-top: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 34px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 13px 19px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .25s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #061116;
+      border-color: var(--accent);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover { box-shadow: 0 8px 30px rgba(88,196,208,.2); }
+
+    .hero-meta {
+      display: flex;
+      gap: 32px;
+      margin-top: 65px;
+      font: 11px var(--mono);
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    section { padding: 75px 0; }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 30px;
+      gap: 20px;
+    }
+
+    .section-label {
+      color: var(--accent);
+      font: 11px var(--mono);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 38px);
+      letter-spacing: -1.8px;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .about-card, .project-card, .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 14px;
+    }
+
+    .about-card {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 40px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .about-card p strong { color: var(--text); }
+
+    .about-code {
+      font: 12px/2 var(--mono);
+      color: var(--muted);
+      border-left: 1px solid var(--border);
+      padding-left: 25px;
+    }
+
+    .code-key { color: #58c4d0; }
+    .code-value { color: #d5a6ff; }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .project-card {
+      padding: 25px;
+      transition: .3s;
+      display: flex;
+      flex-direction: column;
+      min-height: 205px;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      background: var(--surface-hover);
+      border-color: rgba(88,196,208,.4);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .project-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: rgba(88,196,208,.1);
+      color: var(--accent);
+      border-radius: 10px;
+      font: 17px var(--mono);
+    }
+
+    .project-arrow { color: var(--muted); }
+
+    .project-card h3 { font-size: 19px; margin-bottom: 9px; }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .tag {
+      color: var(--accent-2);
+      font: 10px var(--mono);
+      padding: 6px 9px;
+      border-radius: 5px;
+      background: rgba(169,188,208,.07);
+      border: 1px solid var(--border);
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .skill-card {
+      padding: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .skill-card:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .skill-card span {
+      display: block;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .contact-card {
+      padding: 45px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(88,196,208,.1), rgba(169,188,208,.035));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .contact-card h2 { margin-bottom: 14px; }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      padding: 28px 0;
+      margin-top: 75px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      color: var(--muted);
+      font: 11px var(--mono);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 700px) {
+      .container { width: min(100% - 30px, 1080px); }
+      nav { height: 68px; }
+      .nav-links { display: none; }
+      .hero { min-height: 570px; padding: 80px 0; }
+      h1 { letter-spacing: -4px; }
+      .about-card { grid-template-columns: 1fr; gap: 25px; padding: 23px; }
+      .about-code { border-left: none; border-top: 1px solid var(--border); padding: 20px 0 0; }
+      .projects { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .section-heading { align-items: start; flex-direction: column; }
+      .contact-card { padding: 35px 20px; }
+      footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#">FRAX<span>OOR.</span></a>
 
-    <h1>Welcome to My Website</h1>
-    <p>This is a simple paragraph of text on a basic HTML page.</p>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </div>
 
-    <h2>Things to Learn</h2>
-    <ul>
-        <li>HTML structure</li>
-        <li>CSS styling</li>
-        <li>JavaScript interactivity</li>
-    </ul>
+      <div class="status">
+        <span class="status-dot"></span>
+        BUILDING THINGS
+      </div>
+    </nav>
 
-    <p>Learn more at <a href="https://developer.mozilla.org/">MDN Web Docs</a>.</p>
+    <main>
+      <header class="hero">
+        <div class="eyebrow">Independent Developer / Indonesia</div>
 
+        <h1>
+          Building<br />
+          <span class="gradient">beyond limits.</span>
+        </h1>
+
+        <p class="hero-desc">
+          I'm Fraxoor — a developer exploring backend engineering,
+          systems, Linux, and AI. I enjoy turning complex ideas
+          into practical software.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore Projects ↗</a>
+          <a class="btn" href="https://github.com/Fraxoor" target="_blank" rel="noopener noreferrer">
+            GitHub Profile ↗
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <div><strong>BACKEND</strong>Primary focus</div>
+          <div><strong>RUST / LINUX</strong>Systems & tooling</div>
+          <div><strong>ALWAYS BUILDING</strong>Never stop exploring</div>
+        </div>
+      </header>
+
+      <section id="about" class="reveal">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">01 / ABOUT</div>
+            <h2>A little about me.</h2>
+          </div>
+          <div class="section-note">Curiosity-driven engineering.</div>
+        </div>
+
+        <div class="about-card">
+          <p>
+            I like building things that solve real problems.
+            My interests revolve around <strong>backend development,
+            system programming, developer tools, Linux, and AI.</strong>
+            <br /><br />
+            I believe good engineering is more than writing code.
+            It's about understanding the system, questioning assumptions,
+            and continuously improving the result.
+          </p>
+
+          <div class="about-code">
+            <div><span class="code-key">const</span> developer = {</div>
+            <div>&nbsp; name: <span class="code-value">"Fraxoor"</span>,</div>
+            <div>&nbsp; focus: <span class="code-value">"Backend"</span>,</div>
+            <div>&nbsp; stack: [<span class="code-value">"Rust"</span>,</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-value">"TypeScript"</span>],</div>
+            <div>&nbsp; mindset: <span class="code-value">"Keep building"</span></div>
+            <div>};</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="reveal">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">02 / SELECTED WORK</div>
+            <h2>Things I've built.</h2>
+          </div>
+          <div class="section-note">A few experiments & projects.</div>
+        </div>
+
+        <div class="projects">
+          <a class="project-card" href="https://github.com/drakoncli/drakoncli" target="_blank" rel="noopener noreferrer">
+            <div class="project-top">
+              <div class="project-icon">D</div>
+              <span class="project-arrow">↗</span>
+            </div>
+            <h3>DRAKON CLI</h3>
+            <p>An autonomous coding workspace designed to orchestrate AI agents and development workflows.</p>
+            <div class="tags"><span class="tag">Rust</span><span class="tag">AI</span><span class="tag">CLI</span></div>
+          </a>
+
+          <a class="project-card" href="https://github.com/Fraxoor/Warnet-Tycoon" target="_blank" rel="noopener noreferrer">
+            <div class="project-top">
+              <div class="project-icon">W</div>
+              <span class="project-arrow">↗</span>
+            </div>
+            <h3>Warnet Tycoon</h3>
+            <p>An isometric 3D internet cafe simulation with interactive environments and management mechanics.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">Three.js</span><span class="tag">TypeScript</span></div>
+          </a>
+
+          <a class="project-card" href="https://github.com/Fraxoor/fraxtools" target="_blank" rel="noopener noreferrer">
+            <div class="project-top">
+              <div class="project-icon">F</div>
+              <span class="project-arrow">↗</span>
+            </div>
+            <h3>FRAX.TOOLS</h3>
+            <p>A collection of privacy-first browser utilities. Simple tools, running directly in your browser.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">Web</span><span class="tag">Privacy</span></div>
+          </a>
+
+          <a class="project-card" href="https://github.com/Fraxoor/GameLauncher" target="_blank" rel="noopener noreferrer">
+            <div class="project-top">
+              <div class="project-icon">G</div>
+              <span class="project-arrow">↗</span>
+            </div>
+            <h3>GameLauncher</h3>
+            <p>A terminal-based Linux game launcher built for managing different gaming environments.</p>
+            <div class="tags"><span class="tag">Rust</span><span class="tag">Ratatui</span><span class="tag">Linux</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section id="stack" class="reveal">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">03 / TOOLBOX</div>
+            <h2>Technologies I explore.</h2>
+          </div>
+        </div>
+
+        <div class="skills">
+          <div class="skill-card"><span>Rust</span>Systems & CLI</div>
+          <div class="skill-card"><span>TypeScript</span>Application development</div>
+          <div class="skill-card"><span>JavaScript</span>Web development</div>
+          <div class="skill-card"><span>Python</span>Automation & AI</div>
+          <div class="skill-card"><span>React</span>Frontend</div>
+          <div class="skill-card"><span>Node.js</span>Backend</div>
+          <div class="skill-card"><span>PostgreSQL</span>Databases</div>
+          <div class="skill-card"><span>Linux</span>Systems & environment</div>
+        </div>
+      </section>
+
+      <section id="contact" class="reveal">
+        <div class="contact-card">
+          <div class="section-label">04 / CONNECT</div>
+          <h2>Let's build something.</h2>
+          <p>Open to interesting ideas, collaborations, and engineering discussions.</p>
+          <a class="btn btn-primary" href="https://github.com/Fraxoor" target="_blank" rel="noopener noreferrer">
+            Find me on GitHub ↗
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> FRAXOOR</span>
+      <span>EXPERIMENT. ENGINEER. EVOLVE.</span>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+  </script>
 </body>
 </html>
+```
